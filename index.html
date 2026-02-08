@@ -2,41 +2,119 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Be My Valentine?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Special Surprise ❤️</title>
     <style>
-        body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: 'Arial', sans-serif; background-color: #ffe6e6; color: #ff4d4d; overflow: hidden; }
-        h1 { font-size: 3rem; text-align: center; }
-        .buttons { margin-top: 20px; }
-        button { font-size: 1.5rem; padding: 10px 25px; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s; margin: 0 10px; }
-        #yesBtn { background-color: #ff4d4d; color: white; }
-        #noBtn { background-color: #ccc; color: #333; position: absolute; }
+        body { 
+            display: flex; align-items: center; justify-content: center; 
+            height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            background-color: #fceef5; color: #b91d47; margin: 0; overflow: hidden; text-align: center;
+        }
+        /* Falling hearts animation */
+        .heart { position: fixed; top: -1vh; font-size: 20px; z-index: -1; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh); } }
+
+        #card {
+            background: rgba(255, 255, 255, 0.9); padding: 25px; border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 350px;
+            z-index: 10; backdrop-filter: blur(5px);
+        }
+        img { width: 100%; height: 250px; border-radius: 20px; object-fit: cover; margin-bottom: 15px; }
+        h2 { font-size: 1.4rem; margin: 10px 0; }
+        p { font-size: 1rem; line-height: 1.4; color: #d63384; }
+        
+        .btn-container { 
+            display: flex; justify-content: center; gap: 10px; 
+            margin-top: 20px; position: relative; min-height: 50px; 
+        }
+        button { 
+            padding: 12px 25px; border: none; border-radius: 50px; 
+            font-weight: bold; font-size: 1rem; cursor: pointer;
+        }
+        .next-btn { background-color: #ff4d6d; color: white; width: 100%; }
+        #yesBtn { background-color: #ff4d6d; color: white; display: none; }
+        #noBtn { 
+            background-color: #adb5bd; color: white; display: none; 
+            position: absolute; transition: 0.1s;
+        }
     </style>
 </head>
 <body>
 
-    <h1>Will you be my Valentine? ❤️</h1>
-    <div id="gif-container">
-        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3Ym9qZzR4eXh5eXh5eXh5eXh5eXh5eXh5eXh5eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/L4lvBpHn968L79sDkH/giphy.gif" alt="Cute bear" width="200">
-    </div>
-
-    <div class="buttons">
-        <button id="yesBtn" onclick="celebrate()">Yes</button>
-        <button id="noBtn" onmouseover="moveButton()">No</button>
+    <div id="card">
+        <img id="mainImage" src="telefonii.jpg">
+        <h2 id="textTitle">Hey beautiful...</h2>
+        <p id="textContent">ეს გავაკეთე რომ მეჩვენებინა როგორ მიყვარხარ</p>
+        
+        <div class="btn-container">
+            <button id="nextBtn" class="next-btn" onclick="nextStep()">შემდეგი ❤️</button>
+            <button id="yesBtn" onclick="celebrate()">კი! 🥰</button>
+            <button id="noBtn" ontouchstart="moveNo()" onclick="moveNo()">არა :/</button>
+        </div>
     </div>
 
     <script>
-        function celebrate() {
-            document.body.innerHTML = "<h1>Yay! See you on the 14th! 🌹✨</h1><img src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzh6Ym9qZzR4eXh5eXh5eXh5eXh5eXh5eXh5eXh5ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/vFKqnCdLPNOKc/giphy.gif' width='300'>";
+        let currentStep = 0;
+        const memories = [
+            { img: "sarkis.jpg", title: "გახსოვს ეს?", text: "ჩემი ერთ-ერთი საყვარელი დღე შენთან❤️" },
+            { img: "banaki.jpg", title: "და ეს", text: "აქ მივხვდი როგორი იღბლიანი ვარ" },
+            { img: "sayvareli.jpg", title: "ამიტომ უნდა გკითხო.......", text: "Will you be my Valentine?" }
+        ];
+
+        function nextStep() {
+            if (currentStep < memories.length) {
+                const m = memories[currentStep];
+                document.getElementById('mainImage').src = m.img;
+                document.getElementById('textTitle').innerText = m.title;
+                document.getElementById('textContent').innerText = m.text;
+                
+                if (currentStep === memories.length - 1) {
+                    document.getElementById('nextBtn').style.display = 'none';
+                    document.getElementById('yesBtn').style.display = 'inline-block';
+                    document.getElementById('noBtn').style.display = 'inline-block';
+                    document.getElementById('noBtn').style.right = '20px'; // Position it initially
+                }
+                currentStep++;
+            }
         }
 
-        function moveButton() {
-            const x = Math.random() * (window.innerWidth - 100);
-            const y = Math.random() * (window.innerHeight - 50);
+        function moveNo() {
             const noBtn = document.getElementById('noBtn');
-            noBtn.style.left = `${x}px`;
-            noBtn.style.top = `${y}px`;
+            // Randomly move button within the screen bounds for mobile
+            const maxX = window.innerWidth - 300;
+            const maxY = window.innerHeight - 300;
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+            
+            document.getElementById('textTitle').innerText = "დამპალო 😂";
+            document.getElementById('textContent').innerText = "ეს 'არა'ს ღილაკი არ მუშაობს. თუ გინდა სხვა ცადე (არ გამოგივა)!";
         }
+
+        function celebrate() {
+            document.getElementById('card').innerHTML = `
+                <img src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzh6Ym9qZzR4eXh5eXh5eXh5eXh5eXh5eXh5eXh5ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/vFKqnCdLPNOKc/giphy.gif' width='300'>"
+                <h2>მიყვარხარრრრ ❤️</h2>
+                <p>❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</p>
+            `;
+            setInterval(createHeart, 300); // More hearts!
+        }
+
+        // Background Hearts Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 500);
     </script>
 </body>
 </html>
